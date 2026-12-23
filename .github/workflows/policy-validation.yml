@@ -1,0 +1,30 @@
+name: Policy validation
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'feature/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install OPA
+        uses: open-policy-agent/setup-opa@v2.4.0
+        with:
+          version: '1.23.3'
+      - name: Check policy compilation
+        run: opa check --strict policies tests
+      - name: Run governance regression tests
+        run: opa test policies tests configuration --verbose
+      - name: Evaluate mixed-risk example
+        run: opa eval --fail --data policies --data configuration --input examples/mixed-risk.json --format pretty 'data.ai_governance.governance_decision'

@@ -1,0 +1,10 @@
+{
+  "system_name": "Manufacturing Employee Performance AI",
+  "business_unit": "Manufacturing",
+  "business_owner": "Operations Director",
+  "consequential_decisions": true,
+  "autonomous_operation": false,
+  "physical_safety_impact": true,
+  "critical_operations": false,
+  "sensitive_personal_data": false
+}
