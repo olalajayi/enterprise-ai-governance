@@ -28,3 +28,27 @@ jobs:
         run: opa test policies tests configuration --verbose
       - name: Evaluate mixed-risk example
         run: opa eval --fail --data policies --data configuration --input examples/mixed-risk.json --format pretty 'data.ai_governance.governance_decision'
+
+  governance-review:
+    name: Governance change assessment
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out proposed revision
+        uses: actions/checkout@v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install OPA
+        uses: open-policy-agent/setup-opa@v2.4.0
+        with:
+          version: '1.23.3'
+      - name: Run materiality assessment and publish reviewer summary
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          VALIDATION: ${{ needs.validate.result }}
+        run: python3 scripts/review_change.py --base "$BASE_SHA" --head "$HEAD_SHA" --tests "$VALIDATION"
