@@ -12,7 +12,7 @@ The risk fields and authority names are synthetic enterprise policy choices, not
 5. Require the distinct relevant approvers when inputs and configuration are complete.
 6. Assign one final accountable decision owner: enterprise for cases involving escalated risk, local for fully delegated high-risk cases, and the standard authority for standard review.
 
-This is approval *routing*, not an approval or permission to deploy. If input is incomplete, approval requirements are withheld pending review; a known high-risk case can still have a designated enterprise decision owner.
+This is approval *routing*, not an approval or permission to deploy. If one or more of the five required risk flags is missing or malformed, approval requirements are withheld pending review; a known high-risk case can still have a designated enterprise decision owner. The `input_complete` output is deliberately limited to those risk flags. It does not establish completeness of business-unit identity, system identity, ownership, evidence or the full intake record. A high-risk case with no recognized unit is not eligible for local delegation. A standard-risk case with complete risk flags may receive the standard routing recommendation despite missing intake metadata; no operation is authorized by this result.
 
 ## Traceability
 
@@ -30,11 +30,13 @@ This is approval *routing*, not an approval or permission to deploy. If input is
 | 17J | Unknown units cannot exercise delegated authority. | test_17j_unknown_business_unit |
 | 17K | Invalid governance configuration blocks approval routing. | test_17k_invalid_configuration; test_17k_malformed_authorities |
 | Additional | Domain expertise is required for eligibility. | test_missing_domain_expertise |
+| Additional | Complete risk flags do not imply complete intake metadata. | test_risk_complete_without_intake_metadata |
+| Additional | A missing business-unit identity cannot receive delegated high-risk routing. | test_high_risk_missing_business_unit |
 
 ## Boundaries and backlog
 
 The four criteria are declared booleans, not authenticated evidence. Configuration validation is basic; no identity or source verification, actual approval record, conflict resolution, deployment gate, or monitoring integration has been implemented.
 
-Future iterations will distinguish local capability loss from formal authority withdrawal, allow authorized substitute reviewers, model change materiality and authorization envelopes, resolve disputed risk ratings through Centralized Risk, and encode evidence-backed lifecycle checks. These design ideas are not implemented or asserted as requirements of this baseline.
+Future iterations will distinguish local capability loss from formal authority withdrawal, allow authorized substitute reviewers, extend path-based change screening to semantic materiality and model authorization envelopes, resolve disputed risk ratings through Centralized Risk, and encode evidence-backed lifecycle checks. These design ideas are not implemented or asserted as requirements of this baseline.
 
 Changes to these policies should be reviewed in pull requests and tested before merging. A workflow run establishes evidence of the tests it actually executes, not proof of real-world enterprise control effectiveness.

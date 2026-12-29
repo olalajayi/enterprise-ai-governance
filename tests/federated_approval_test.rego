@@ -180,3 +180,27 @@ test_missing_domain_expertise if {
     d.decision_owner == "Enterprise AI Risk Committee"
     d.routing_status == "enterprise_approval_required"
 }
+
+# Scope: input_complete validates risk flags, not the complete intake record.
+test_risk_complete_without_intake_metadata if {
+    risk_only := object.remove(standard, {"system_name", "business_unit", "business_owner"})
+    d := governance_decision with input as risk_only
+    d.input_complete
+    d.risk_level == "standard_review"
+    d.routing_status == "standard_review_required"
+    not d.delegation_eligible
+    d.required_approvals == {"Business Unit Governance Lead"}
+}
+
+test_high_risk_missing_business_unit if {
+    missing_unit := object.remove(safety, {"business_unit"})
+    d := governance_decision with input as missing_unit
+    d.input_complete
+    d.risk_level == "high"
+    not d.delegation_eligible
+    d.delegated_risk_fields == set()
+    d.escalated_risk_fields == {"physical_safety_impact"}
+    d.required_approvals == {"Enterprise AI Risk Committee"}
+    d.decision_owner == "Enterprise AI Risk Committee"
+    d.routing_status == "enterprise_approval_required"
+}

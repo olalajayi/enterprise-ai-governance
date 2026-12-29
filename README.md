@@ -1,26 +1,36 @@
-# enterprise-ai-governance
-Executable enterprise AI governance policies, federated decision rights, lifecycle controls and continuous assurance
+# Enterprise AI Governance
 
-## Reference implementation
+A governance-as-code reference implementation for federated AI decision rights, conditional delegation, executable approval routing, and automated governance change screening.
 
-A governance-as-code learning and portfolio project by Ola Ajayi. The goal is to translate enterprise operating models into explainable, configurable, testable governance controls, with AI assurance as a complementary discipline.
+**Author:** [Ola L Ajayi](https://olalajayi.com) · **Release candidate:** v0.1.0 · **License:** [Apache 2.0](LICENSE)
 
-### Baseline: federated approval routing
+## Why this project exists
 
-This implementation classifies an AI system using illustrative organizational criteria, evaluates business-unit eligibility, assigns risk-level reviewing authorities and identifies one accountable final decision owner. It does **not** verify actual approvals or authorize deployment.
+Enterprises need more than policies to govern AI. They need to determine who may make decisions, what evidence is required, which approvals apply, and when a change warrants further review. This project translates selected organizational governance decisions into deterministic, configurable and testable policy logic.
 
-| File | Purpose |
+The companion practitioner working paper, *Beyond Policy: Designing AI Governance as an Enterprise Decision Architecture*, describes the broader operating model. A publication link and DOI will be added when available.
+
+![Enterprise AI Decision Architecture by Ola L Ajayi](architecture/enterprise-ai-decision-architecture.svg)
+
+*The six-capability architecture is the proposed organizing model. This repository explores selected mechanisms within it; it is not an end-to-end implementation.*
+
+## Implemented capabilities
+
+| Capability | What the prototype does |
 |---|---|
-| `policies/federated_approval.rego` | Executable decision logic |
-| `configuration/governance.json` | Synthetic enterprise decision rights and delegation criteria |
-| `examples/mixed-risk.json` | Illustrative manufacturing use case |
-| `tests/federated_approval_test.rego` | Eleven Step 17 scenarios plus additional edge-case tests |
-| `architecture/federated-decision-rights.md` | Operating model, traceability and limitations |
-| `.github/workflows/policy-validation.yml` | Automated checks and tests |
+| Illustrative risk classification | Evaluates five explicitly declared risk flags. |
+| Federated decision rights | Routes risks to local or enterprise authorities according to configured jurisdiction. |
+| Conditional delegation | Checks declared domain expertise, governance maturity, independent review and formal delegation. |
+| Joint approval routing | Identifies the distinct required approvers and a single accountable decision owner. |
+| Incomplete risk input | Preserves known high risk and withholds approval requirements pending risk-input review. |
+| Governance change screening | Classifies an actual pull request diff using protected paths, change status and file modes; publishes a review recommendation. |
+| Repeatable technical validation | Compiles policies, runs regression scenarios and evaluates the mixed-risk example in GitHub Actions. |
 
-## Run locally
+The current release candidate includes 27 regression scenarios (16 federated routing and 11 change-screening cases). The previous verified baseline passed all 25 tests on [23 December 2026](https://github.com/olalajayi/enterprise-ai-governance/actions/runs/51387630113). Consult the Actions results for the exact revision being evaluated.
 
-Install Open Policy Agent 1.23.3 to match the workflow.
+## Quick start
+
+Install [Open Policy Agent](https://www.openpolicyagent.org/docs) 1.23.3 to match the CI workflow. From the repository root:
 
 ```sh
 opa check --strict policies tests
@@ -28,14 +38,47 @@ opa test policies tests configuration --verbose
 opa eval --fail --data policies --data configuration --input examples/mixed-risk.json --format pretty 'data.ai_governance.governance_decision'
 ```
 
-For the mixed-risk example, physical safety routes to Manufacturing Safety Authority; consequential decisions route to Enterprise AI Risk Committee. Both approvals are required and Enterprise AI Risk Committee owns the final decision.
+### Example: mixed-risk manufacturing use case
 
-## Roadmap
+The synthetic case triggers physical-safety and consequential-decision risk flags.
 
-- [ ] Verify the complete routing regression suite.
-- [ ] Model authorization lifecycle and material-change governance.
-- [ ] Compose separation-of-duties, reviewer authorization and policy precedence controls.
-- [ ] Capture evidence and enforce a deployment authorization gate.
-- [ ] Demonstrate event-driven continuous governance and assurance.
+| Output | Expected result |
+|---|---|
+| Risk level | High |
+| Physical safety | Manufacturing Safety Authority |
+| Consequential decisions | Enterprise AI Risk Committee |
+| Required approvals | Both authorities |
+| Accountable decision owner | Enterprise AI Risk Committee |
+| Routing status | `joint_approval_required` |
 
-The repository is a synthetic, educational reference implementation, not a production governance service, regulatory determination, or proof of compliance. It contains no employer or client data.
+The result identifies a **required approval pathway**, not an actual approval or permission to deploy. All fixture attributes are synthetic assumptions, not legal or regulatory determinations about real employee data.
+
+## Repository guide
+
+| Path | Purpose |
+|---|---|
+| [architecture/federated-decision-rights.md](architecture/federated-decision-rights.md) | Decision-rights model and requirements-to-tests traceability |
+| [architecture/governance-change-control.md](architecture/governance-change-control.md) | Change screening and reviewer evidence |
+| [configuration/governance.json](configuration/governance.json) | Synthetic authority and delegation configuration |
+| [examples/mixed-risk.json](examples/mixed-risk.json) | Sample system risk input |
+| [policies/](policies/) | Rego policies |
+| [tests/](tests/) | Regression tests |
+| [scripts/review_change.py](scripts/review_change.py) | Git diff adapter and reviewer summary |
+| [.github/workflows/policy-validation.yml](.github/workflows/policy-validation.yml) | Automated validation and change review |
+
+## Governance boundaries
+
+- `input_complete` means the five declared risk flags are Boolean values. It is **not** full intake completeness, identity verification or evidence validation.
+- Delegation conditions and authority names come from synthetic configuration; they are not authenticated claims.
+- The policies route reviews and recommend actions. They do not capture approvals, enforce deployment or automatically authorize merges.
+- Change screening is path-based, not semantic impact assessment. The proposed revision can modify its own classifier and workflow; an independently protected decision source is required in production.
+- A passing CI check establishes behavior in the tested scenarios, not compliance, control effectiveness or authorization.
+- Full authorization lifecycle, authenticated identity and delegation, operational enforcement, continuous telemetry and independent assurance remain future work.
+
+## Contributing and citing
+
+Feedback on the policy logic, operating model and boundary cases is welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CITATION.cff](CITATION.cff).
+
+This work is an educational reference implementation using synthetic examples. It contains no intended employer or client data and is not a production governance service, regulatory determination or proof of compliance.
+
+The repository is licensed under [Apache License 2.0](LICENSE). The separately published white paper will carry its own publication terms.
