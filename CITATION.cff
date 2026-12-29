@@ -5,7 +5,7 @@ type: software
 authors:
   - given-names: "Ola L"
     family-names: "Ajayi"
-version: "0.1.0-rc.1"
+version: "0.1.0"
 repository-code: "https://github.com/olalajayi/enterprise-ai-governance"
 license: Apache-2.0
 keywords:

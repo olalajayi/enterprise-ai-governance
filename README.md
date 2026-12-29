@@ -2,7 +2,7 @@
 
 A governance-as-code reference implementation for federated AI decision rights, conditional delegation, executable approval routing, and automated governance change screening.
 
-**Author:** [Ola L Ajayi](https://olalajayi.com) · **Release candidate:** v0.1.0 · **License:** [Apache 2.0](LICENSE)
+**Author:** [Ola L Ajayi](https://olalajayi.com) · **Version:** v0.1.0 · **License:** [Apache 2.0](LICENSE)
 
 ## Why this project exists
 
@@ -26,7 +26,7 @@ The companion practitioner working paper, *Beyond Policy: Designing AI Governanc
 | Governance change screening | Classifies an actual pull request diff using protected paths, change status and file modes; publishes a review recommendation. |
 | Repeatable technical validation | Compiles policies, runs regression scenarios and evaluates the mixed-risk example in GitHub Actions. |
 
-The current release candidate includes 27 regression scenarios (16 federated routing and 11 change-screening cases). The previous verified baseline passed all 25 tests on [23 December 2026](https://github.com/olalajayi/enterprise-ai-governance/actions/runs/51387630113). Consult the Actions results for the exact revision being evaluated.
+Version 0.1.0 includes 27 regression scenarios (16 federated routing and 11 change-screening cases). The merged technical baseline passed all 27 tests on [29 December 2026](https://github.com/olalajayi/enterprise-ai-governance/actions/runs/52619088517). Consult the Actions results for the exact revision being evaluated.
 
 ## Quick start
 
@@ -77,8 +77,8 @@ The result identifies a **required approval pathway**, not an actual approval or
 
 ## Contributing and citing
 
-Feedback on the policy logic, operating model and boundary cases is welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CITATION.cff](CITATION.cff).
+The initial release is maintainer-led; independent peer review has not yet been completed. Feedback on the policy logic, operating model and boundary cases is welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CITATION.cff](CITATION.cff).
 
-This work is an educational reference implementation using synthetic examples. It contains no intended employer or client data and is not a production governance service, regulatory determination or proof of compliance.
+This work is an educational reference implementation using synthetic examples. It uses no intended employer or client data and is not a production governance service, regulatory determination or proof of compliance.
 
 The repository is licensed under [Apache License 2.0](LICENSE). The separately published white paper will carry its own publication terms.
