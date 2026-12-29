@@ -8,7 +8,7 @@ A governance-as-code reference implementation for federated AI decision rights, 
 
 Enterprises need more than policies to govern AI. They need to determine who may make decisions, what evidence is required, which approvals apply, and when a change warrants further review. This project translates selected organizational governance decisions into deterministic, configurable and testable policy logic.
 
-The companion practitioner working paper, *Beyond Policy: Designing AI Governance as an Enterprise Decision Architecture*, describes the broader operating model. A publication link and DOI will be added when available.
+The companion practitioner working paper, [*Beyond Policy: Designing AI Governance as an Enterprise Decision Architecture*](https://doi.org/10.5281/zenodo.25771238), describes the broader operating model. Published December 29, 2026, through Zenodo under CC BY 4.0.
 
 ![Enterprise AI Decision Architecture by Ola L Ajayi](architecture/enterprise-ai-decision-architecture.svg)
 
@@ -81,4 +81,4 @@ The initial release is maintainer-led; independent peer review has not yet been 
 
 This work is an educational reference implementation using synthetic examples. It uses no intended employer or client data and is not a production governance service, regulatory determination or proof of compliance.
 
-The repository is licensed under [Apache License 2.0](LICENSE). The separately published white paper will carry its own publication terms.
+The repository is licensed under [Apache License 2.0](LICENSE). The separately published white paper is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
