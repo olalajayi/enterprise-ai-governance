@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this reference implementation, please cite the version you evaluated."
+title: "Enterprise AI Governance: Federated Governance Baseline"
+type: software
+authors:
+  - given-names: "Ola L"
+    family-names: "Ajayi"
+version: "0.1.0-rc.1"
+repository-code: "https://github.com/olalajayi/enterprise-ai-governance"
+license: Apache-2.0
+keywords:
+  - AI governance
+  - governance-as-code
+  - federated decision rights
+  - policy-as-code
+  - AI assurance
+  - Open Policy Agent

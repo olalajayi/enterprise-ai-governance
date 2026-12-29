@@ -1,0 +1,54 @@
+name: Policy validation
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'feature/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install OPA
+        uses: open-policy-agent/setup-opa@b2b258e089860efaadaaf71bf6e3aecb4a3eeff1 # v2.4.0
+        with:
+          version: '1.23.3'
+      - name: Check policy compilation
+        run: opa check --strict policies tests
+      - name: Run governance regression tests
+        run: opa test policies tests configuration --verbose
+      - name: Evaluate mixed-risk example
+        run: opa eval --fail --data policies --data configuration --input examples/mixed-risk.json --format pretty 'data.ai_governance.governance_decision'
+
+  governance-review:
+    name: Governance change assessment
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out proposed revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install OPA
+        uses: open-policy-agent/setup-opa@b2b258e089860efaadaaf71bf6e3aecb4a3eeff1 # v2.4.0
+        with:
+          version: '1.23.3'
+      - name: Run materiality assessment and publish reviewer summary
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          VALIDATION: ${{ needs.validate.result }}
+        run: python3 scripts/review_change.py --base "$BASE_SHA" --head "$HEAD_SHA" --tests "$VALIDATION"

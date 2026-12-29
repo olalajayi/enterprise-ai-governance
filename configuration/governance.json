@@ -1,0 +1,27 @@
+{
+  "approval_authorities": {
+    "high": "Enterprise AI Risk Committee",
+    "standard_review": "Business Unit Governance Lead",
+    "review_required": "AI Governance Analyst"
+  },
+  "business_units": {
+    "Manufacturing": {
+      "domain_expertise": true,
+      "governance_maturity": true,
+      "independent_review": true,
+      "formal_delegation": true,
+      "authorized_risk_triggers": [
+        "physical_safety_impact"
+      ],
+      "approval_authority": "Manufacturing Safety Authority"
+    },
+    "Human Resources": {
+      "domain_expertise": true,
+      "governance_maturity": false,
+      "independent_review": false,
+      "formal_delegation": false,
+      "authorized_risk_triggers": [],
+      "approval_authority": "HR Risk Authority"
+    }
+  }
+}
